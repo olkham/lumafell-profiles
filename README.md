@@ -25,6 +25,10 @@ The name of the file is the name in the app. `_` is shown as a space. Files in t
 
 Please only add looks that are yours to give away, at most 10 MB for each file, with a name of your own rather than a brand or the name of someone else's product.
 
+## For developers and coding agents
+
+You can also write looks by hand or with a program. [FORMAT.md](FORMAT.md) explains every setting in a `.lumafell` file, layers and color profiles, with examples. [lumafell.schema.json](lumafell.schema.json) is the same as a JSON Schema, to check files with.
+
 ## License
 
 Everything here is under [CC0 1.0](LICENSE): anyone may use, change and share it, for any purpose, without asking. By adding a look you agree to that.
