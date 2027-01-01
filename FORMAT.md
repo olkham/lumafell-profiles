@@ -47,7 +47,7 @@ How the app reads it:
 - Values are the positions of the sliders in the app, not steps to add to what the photo has.
 - Values outside the limits are moved to the nearest limit. Numbers that are not listed below are ignored.
 - A key in `settings` that is not a whole number, or a missing `settings` or `layers`, makes the whole file unreadable.
-- People can apply a preset at 0 to 150 percent. Most values scale with that. Curves, point colors, black and white and the noise method do not. In current versions of the app the **hue** of color grading scales too, so judge a look at 100 percent.
+- People can apply a preset at 0 to 150 percent. Most values scale with that. Curves, point colors, the hues of color grading, black and white and the noise method do not. Up to version 0.50 of the app those hues changed too.
 
 ## Settings
 
