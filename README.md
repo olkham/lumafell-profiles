@@ -1,36 +1,25 @@
-# Lumafell looks
+# Lumafell colour profile viewer
 
-Presets and color profiles for [Lumafell](https://github.com/olkham/lumafell), a raw photo editor for Android, shared by the people who use it.
+[Open the viewer](https://olkham.github.io/lumafell-profiles/) · [Browse the collection](https://github.com/olkham/lumafell-profiles/tree/main)
 
-**To use them**, open a photo in Lumafell and tap Presets, then Community. Color profiles are under Color > Profile > Community.
-Tap one to try it on your photo, and + to keep it. A change here reaches the app within about 15 minutes.
+The viewer lives on the `gh-pages` branch. GitHub Pages serves its root as a static site. The site requires no build, credentials or external JavaScript. For local development, run `python3 -m http.server 8000` from this directory and visit `http://localhost:8000/`.
 
-## What is here
+## Adding profiles
 
-Every folder is a category in the app: `B&W`, `Cool`, `Warm`, `Cinematic`, `Film`, `Portrait`, `Nature`, `Fuji` and so on. A new folder makes a new category.
+Add a file such as `Nature/Example.cube` to [the collection on main](https://github.com/olkham/lumafell-profiles/blob/main/FORMAT.md). Each page load reads the public repository tree and discovers profiles in category folders. A new or updated profile appears after GitHub refreshes its cache. No viewer edit is needed.
 
-| File | What it is |
-| --- | --- |
-| `.lumafell` | A preset made in the app |
-| `.xmp`, `.lrtemplate` | A preset of another raw editor. It looks similar in Lumafell, not identical |
-| `.cube` | A color profile: a 3D table for sRGB colors, 2 to 129 steps. 33 steps are enough |
+The small `catalogue.json` fallback contains only paths and blob IDs. Visitors see a notice when GitHub's tree API is unavailable and this snapshot is used. Run `npm run snapshot` on this branch to refresh the fallback after a large catalogue change. Run `npm test` with Node 20 or newer. Both commands work without installing dependencies.
 
-The name of the file is the name in the app. `_` is shown as a space. Files in the top folder, and files of other kinds, are not shown.
+## Rendering and privacy
 
-## Add your own
+The gallery requests visible profiles from the raw files on main. The browser applies each 3D table to sRGB pixels using trilinear interpolation. At 100% it shows the published table, including any softening already built into that file. The slider mixes this with the original. Downloads preserve the source file. Preset adjustments and RAW development are separate from the colour preview.
 
-1. In Lumafell, edit a photo and tap Presets > + Create. Choose what belongs in the preset. Exposure and white balance are often better left out, as they depend on the photo.
-2. Tap the button beside the preset and choose Save to file.
-3. Here on GitHub, open the folder that fits, choose Add file > Upload files, and send the change as a pull request.
+Preview photos are processed on the visitor's device. The viewer sends neither the selected file nor its name to GitHub. It has no analytics, tracking or persistent photo storage.
 
-Please only add looks that are yours to give away, at most 10 MB for each file, with a name of your own rather than a brand or the name of someone else's product.
+## Credits
 
-## For developers and coding agents
+The viewer code and profile collection are available under [CC0](LICENSE). The three sample photographs in `assets/` retain their [Unsplash licence](https://unsplash.com/license).
 
-You can also write looks by hand or with a program. [FORMAT.md](FORMAT.md) explains every setting in a `.lumafell` file, layers and color profiles, with examples. [lumafell.schema.json](lumafell.schema.json) is the same as a JSON Schema, to check files with.
-
-## License
-
-Everything here is under [CC0 1.0](LICENSE): anyone may use, change and share it, for any purpose, without asking. By adding a look you agree to that.
-
-The folder `Fuji` has looks in the spirit of that color style. They are made from scratch, and not made or approved by Fujifilm.
+- [Kingfisher by Siegfried Poepperl](https://unsplash.com/photos/a-blue-and-orange-bird-sitting-on-a-tree-branch-M64yyaj39GA)
+- [Hillside by Andrzej Machnik](https://unsplash.com/photos/a-green-field-with-mountains-in-the-background-12PqQ9nM4iI)
+- [Tokyo by Pema G. Lama](https://unsplash.com/photos/995jo39qpI0)
