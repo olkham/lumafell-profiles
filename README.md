@@ -9,7 +9,7 @@ Tap one to try it on your photo, and + to keep it. A change here reaches the app
 
 ## What is here
 
-Every folder is a category in the app: `B&W`, `Cool`, `Warm`, `Cinematic`, `Film`, `Portrait`, `Nature`, `Fuji` and so on. A new folder makes a new category.
+Every folder is a category in the app: `B&W`, `Cool`, `Warm`, `Cinematic`, `Film`, `Portrait`, `Nature`, `Night` and so on. A new folder makes a new category.
 
 | File | What it is |
 | --- | --- |
@@ -34,5 +34,3 @@ You can also write looks by hand or with a program. [FORMAT.md](FORMAT.md) expla
 ## License
 
 Everything here is under [CC0 1.0](LICENSE): anyone may use, change and share it, for any purpose, without asking. By adding a look you agree to that.
-
-The folder `Fuji` has looks in the spirit of that color style. They are made from scratch, and not made or approved by Fujifilm.
