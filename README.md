@@ -18,8 +18,9 @@ Preview photos are processed on the visitor's device. The viewer sends neither t
 
 ## Credits
 
-The viewer code and profile collection are available under [CC0](LICENSE). The Lumafell wordmark and app icon identify the app and are excluded from the code licence. The three sample photographs in `assets/` retain their [Unsplash licence](https://unsplash.com/license).
+The viewer code and profile collection are available under [CC0](LICENSE). The Lumafell wordmark and app icon identify the app and are excluded from the code licence. The sample photographs in `assets/` retain their [Unsplash licence](https://unsplash.com/license).
 
-- [Kingfisher by Siegfried Poepperl](https://unsplash.com/photos/a-blue-and-orange-bird-sitting-on-a-tree-branch-M64yyaj39GA)
 - [Hillside by Andrzej Machnik](https://unsplash.com/photos/a-green-field-with-mountains-in-the-background-12PqQ9nM4iI)
+- [Portrait by Amin Naderloei](https://unsplash.com/photos/young-woman-with-long-brown-hair-outdoors-FJj9JnT-scY)
+- [Kingfisher by Siegfried Poepperl](https://unsplash.com/photos/a-blue-and-orange-bird-sitting-on-a-tree-branch-M64yyaj39GA)
 - [Tokyo by Pema G. Lama](https://unsplash.com/photos/995jo39qpI0)

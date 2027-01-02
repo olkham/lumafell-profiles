@@ -61,6 +61,7 @@ async function photo(button, file) {
     await img.decode();
     if (seq !== photoRequest) return;
     source = { small: sample(img, 480), large: sample(img, 1600) };
+    grid.dataset.photo = button.dataset.photo || 'custom';
     for (const control of $$('[data-photo], #pick')) control.setAttribute('aria-pressed', control === button);
     original = false;
     sync();
@@ -271,7 +272,7 @@ dialog.onclose = () => {
 };
 
 async function start() {
-  const initial = photo($('[data-photo]'));
+  const initial = photo($('[data-photo][aria-pressed=true]'));
   try {
     const result = await listProfiles();
     await initial;

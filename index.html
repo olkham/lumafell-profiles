@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#232323">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Compare Lumafell community colour profiles on three sample images or your own photo. Preview locally and download the original .cube files.">
+  <meta name="description" content="Compare Lumafell community colour profiles on sample photos or your own image. Preview locally and download the original .cube files.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Colour profiles · Lumafell</title>
   <link rel="icon" type="image/webp" sizes="256x256" href="./assets/lumafell-icon.webp">
-  <link rel="stylesheet" href="./viewer.css?v=2">
-  <script type="module" src="./viewer.js?v=2"></script>
+  <link rel="stylesheet" href="./viewer.css?v=3">
+  <script type="module" src="./viewer.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -37,8 +37,9 @@
       </header>
       <div class="row toolbar">
         <div id="photos" role="group" aria-label="Preview photo">
-          <button data-photo="kingfisher" aria-pressed="true"><img src="assets/kingfisher.jpg" alt="">Kingfisher</button>
-          <button data-photo="mountain" aria-pressed="false"><img src="assets/mountain.jpg" alt="">Hillside</button>
+          <button data-photo="mountain" aria-pressed="true"><img src="assets/mountain.jpg" alt="">Hillside</button>
+          <button data-photo="portrait" aria-pressed="false"><img src="assets/portrait.jpg" alt="">Portrait</button>
+          <button data-photo="kingfisher" aria-pressed="false"><img src="assets/kingfisher.jpg" alt="">Kingfisher</button>
           <button data-photo="street" aria-pressed="false"><img src="assets/street.jpg" alt="">Tokyo</button>
         </div>
         <div class="controls">
@@ -64,8 +65,9 @@
       <footer>
         <p>Select a profile to enlarge it. The preview shows the colour profile only. Downloads contain the original .cube file.</p>
         <p>Sample photos on Unsplash by
-          <a href="https://unsplash.com/photos/M64yyaj39GA">Siegfried Poepperl</a>,
-          <a href="https://unsplash.com/photos/12PqQ9nM4iI">Andrzej Machnik</a> and
+          <a href="https://unsplash.com/photos/12PqQ9nM4iI">Andrzej Machnik</a>,
+          <a href="https://unsplash.com/photos/FJj9JnT-scY">Amin Naderloei</a>,
+          <a href="https://unsplash.com/photos/M64yyaj39GA">Siegfried Poepperl</a> and
           <a href="https://unsplash.com/photos/995jo39qpI0">Pema G. Lama</a>.
         </p>
       </footer>

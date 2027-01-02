@@ -100,6 +100,8 @@ article { position: relative; min-width: 0 }
 .frame::before { content: ''; display: block; padding-top: 66.667% }
 .frame canvas, .message, #after { position: absolute; top: 0; left: 0; right: 0; bottom: 0 }
 .frame canvas { width: 100%; height: 100%; object-fit: cover }
+#photos [data-photo=mountain] img, #grid[data-photo=mountain] .frame canvas { object-position: 50% 34% }
+#photos [data-photo=portrait] img, #grid[data-photo=portrait] .frame canvas { object-position: 50% 24% }
 .frame canvas:nth-child(2), #after { opacity: var(--strength) }
 .message { display: grid; place-items: center; background: rgba(22,22,22,.58); color: var(--text); font-size: 13px; text-align: center; padding: 12px }
 .message:empty { display: none }
@@ -139,12 +141,15 @@ dialog h2 { overflow-wrap: anywhere }
 [hidden] { display: none !important }
 @media (min-width: 1760px) { #grid { grid-template-columns: repeat(6,minmax(0,1fr)) } }
 @media (max-width: 1220px) { #grid { grid-template-columns: repeat(3,minmax(0,1fr)) } }
+@media (max-width: 1060px) {
+  #photos button { padding-right: 8px }
+  #photos img { margin-right: 4px }
+}
 @media (max-width: 1010px) {
   .app { grid-template-columns: 205px minmax(0,1fr) }
   main { padding: 0 15px 20px }
   .compare { margin-left: 12px }
   .slider { width: 155px }
-  #photos button { padding-right: 10px }
 }
 @media (max-width: 920px) {
   .app { display: block }
@@ -162,18 +167,22 @@ dialog h2 { overflow-wrap: anywhere }
   .heading { min-height: 68px; padding: 14px 0 8px }
   .slider { width: clamp(155px,25vw,235px) }
 }
+@media (max-width: 760px) {
+  .toolbar { flex-direction: column; align-items: stretch; padding: 7px 0 }
+  #photos button { flex: auto; padding: 4px 8px 4px 5px }
+  #photos img { width: 26px; height: 26px; margin-right: 6px }
+  .toolbar .controls { margin-top: 7px }
+  .toolbar .slider { flex: 1 }
+}
 @media (max-width: 680px) {
   main { padding: 0 12px 20px }
   h1 { font-size: 20px }
   .heading { display: block; padding: 12px 0 5px }
   .actions { margin-top: 10px }
-  .search, .slider { flex: 1 }
+  .search { flex: 1 }
   .search input { width: 100% }
   #pick { margin-left: 8px; padding: 0 12px }
-  .toolbar { flex-direction: column; align-items: stretch; padding: 7px 0 }
-  #photos button { flex: auto; padding: 4px 8px 4px 5px }
-  #photos img { width: 26px; height: 26px; margin-right: 6px }
-  .controls { margin-top: 7px }
+  .dialogFooter .controls { margin-top: 7px }
   .compare { padding: 0 12px; margin-left: 16px }
   .meta { font-size: 11.5px }
   #grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 9px }
@@ -189,11 +198,13 @@ dialog h2 { overflow-wrap: anywhere }
   .dialogFooter { display: block }
   #save { width: 100%; margin: 8px 0 0 }
 }
+@media (max-width: 460px) {
+  #photos button { flex: 1; flex-direction: column; padding: 5px 1px; border-radius: 13px; font-size: 12px }
+  #photos img { width: 28px; height: 28px; margin: 0 0 3px }
+}
 @media (max-width: 370px) {
-  #photos button { font-size: 12px; padding: 0 4px }
   .search input { padding-left: 33px; padding-right: 6px }
   .search svg { left: 9px }
-  #photos img { margin-right: 4px; width: 21px; height: 21px }
   #privacy { max-width: 49% }
   #count { max-width: 49% }
   .brand { width: 127px }
