@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#151617">
+  <meta name="theme-color" content="#232323">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Compare Lumafell community colour profiles on three sample images or your own photo. Preview locally and download the original .cube files.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Colour profiles · Lumafell</title>
-  <link rel="icon" href="./assets/mark.svg">
-  <link rel="stylesheet" href="./viewer.css">
-  <script type="module" src="./viewer.js"></script>
+  <link rel="icon" type="image/webp" sizes="256x256" href="./assets/lumafell-icon.webp">
+  <link rel="stylesheet" href="./viewer.css?v=2">
+  <script type="module" src="./viewer.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -19,53 +19,58 @@
     <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   </svg>
-  <main>
-    <header class="row">
-      <a class="brand" href="./"><img src="./assets/mark.svg" width="31" height="28" alt="">Lumafell</a>
+  <div class="app">
+    <aside>
+      <a class="brand" href="./" aria-label="Lumafell home"><img src="./assets/lumafell-wordmark.webp" width="160" height="32" alt="Lumafell"></a>
+      <h2>Categories</h2>
+      <nav id="categories" aria-label="Profile categories"></nav>
       <a class="link" href="https://github.com/olkham/lumafell-profiles" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-    </header>
-    <div class="row heading">
-      <div><h1>Colour profiles</h1><p class="lead">Choose a photo, then select a profile to see it up close.</p></div>
-      <div class="filters">
-        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" aria-label="Search profiles" placeholder="Search profiles" autocomplete="off"></label>
-        <label class="category"><select id="category" aria-label="Filter by category"><option value="">All categories</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+    </aside>
+    <main>
+      <header class="row heading">
+        <h1>Colour profiles</h1>
+        <div class="actions">
+          <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" aria-label="Search profiles" placeholder="Search" autocomplete="off"></label>
+          <button id="pick" aria-describedby="privacy" aria-pressed="false" title="Choose a local JPEG, PNG or WebP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Your photo</button>
+          <input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+      </header>
+      <div class="row toolbar">
+        <div id="photos" role="group" aria-label="Preview photo">
+          <button data-photo="kingfisher" aria-pressed="true"><img src="assets/kingfisher.jpg" alt="">Kingfisher</button>
+          <button data-photo="mountain" aria-pressed="false"><img src="assets/mountain.jpg" alt="">Hillside</button>
+          <button data-photo="street" aria-pressed="false"><img src="assets/street.jpg" alt="">Tokyo</button>
+        </div>
+        <div class="controls">
+          <div class="slider">
+            <label for="strength">Amount</label>
+            <output for="strength">100%</output>
+            <input id="strength" class="strength" type="range" min="0" max="100" value="100">
+          </div>
+          <button class="compare" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#original"/></svg>Original</button>
+        </div>
       </div>
-    </div>
-    <div class="row toolbar">
-      <div id="photos" role="group" aria-label="Preview photo">
-        <button data-photo="kingfisher" aria-pressed="true"><img src="assets/kingfisher.jpg" alt="">Kingfisher</button>
-        <button data-photo="mountain" aria-pressed="false"><img src="assets/mountain.jpg" alt="">Hillside</button>
-        <button data-photo="street" aria-pressed="false"><img src="assets/street.jpg" alt="">Tokyo</button>
-        <button id="pick" aria-pressed="false" title="Choose a local JPEG, PNG or WebP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Your photo</button>
-        <input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
-      </div>
-      <div class="controls">
-        <label for="strength">Strength</label>
-        <input id="strength" class="strength" type="range" min="0" max="100" value="100">
-        <output for="strength">100%</output>
-        <button class="compare" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#original"/></svg>Original</button>
-      </div>
-    </div>
-    <div class="row meta"><span id="count" role="status">Loading profiles…</span><span id="privacy">Your photo stays on this device.</span></div>
-    <p id="status" role="status"></p>
-    <p id="notice" role="alert"></p>
-    <noscript>Enable JavaScript to preview profiles in your browser. You can also download them from the repository above.</noscript>
-    <section id="grid" aria-label="Colour profiles"></section>
-    <div id="empty" hidden><p>No profiles found for this selection.</p><button class="pill" id="reset">Clear filters</button></div>
-    <nav class="pages" aria-label="Profile pages" hidden>
-      <button class="round" id="back" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></button>
-      <span id="page"></span>
-      <button class="round" id="forward" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button>
-    </nav>
-    <footer>
-      <p>Previews use the published sRGB .cube files. Presets can add other adjustments. Downloads always contain the original profile.</p>
-      <p>Sample photos on Unsplash by
-        <a href="https://unsplash.com/photos/M64yyaj39GA">Siegfried Poepperl</a>,
-        <a href="https://unsplash.com/photos/12PqQ9nM4iI">Andrzej Machnik</a> and
-        <a href="https://unsplash.com/photos/995jo39qpI0">Pema G. Lama</a>.
-      </p>
-    </footer>
-  </main>
+      <div class="row meta"><span id="count" role="status">Loading profiles…</span><span id="privacy">Your photo stays on this device.</span></div>
+      <p id="status" role="status"></p>
+      <p id="notice" role="alert"></p>
+      <noscript>Enable JavaScript to preview profiles in your browser. You can also download them from the repository above.</noscript>
+      <section id="grid" aria-label="Colour profiles"></section>
+      <div id="empty" hidden><p>No profiles found for this selection.</p><button class="pill" id="reset">Clear filters</button></div>
+      <nav class="pages" aria-label="Profile pages" hidden>
+        <button class="round" id="back" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></button>
+        <span id="page"></span>
+        <button class="round" id="forward" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button>
+      </nav>
+      <footer>
+        <p>Select a profile to enlarge it. The preview shows the colour profile only. Downloads contain the original .cube file.</p>
+        <p>Sample photos on Unsplash by
+          <a href="https://unsplash.com/photos/M64yyaj39GA">Siegfried Poepperl</a>,
+          <a href="https://unsplash.com/photos/12PqQ9nM4iI">Andrzej Machnik</a> and
+          <a href="https://unsplash.com/photos/995jo39qpI0">Pema G. Lama</a>.
+        </p>
+      </footer>
+    </main>
+  </div>
   <dialog id="viewer" aria-labelledby="title">
     <div class="row dialogHeading">
       <div><p id="group"></p><h2 id="title"></h2></div>
@@ -82,9 +87,11 @@
     </div>
     <div class="row dialogFooter">
       <div class="controls">
-        <label for="zoomStrength">Strength</label>
-        <input id="zoomStrength" class="strength" type="range" min="0" max="100" value="100">
-        <output for="zoomStrength">100%</output>
+        <div class="slider">
+          <label for="zoomStrength">Amount</label>
+          <output for="zoomStrength">100%</output>
+          <input id="zoomStrength" class="strength" type="range" min="0" max="100" value="100">
+        </div>
         <button class="compare" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#original"/></svg>Original</button>
       </div>
       <button id="save" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Download .cube</button>

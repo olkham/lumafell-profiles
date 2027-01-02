@@ -4,17 +4,27 @@ import { listProfiles, fetchCube, preview } from './source.js';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 const grid = $('#grid'), dialog = $('#viewer'), size = 12;
-let all = [], filtered = [], page = 0, current = 0;
+let all = [], filtered = [], page = 0, current = 0, category = '';
 let source, photoRequest = 0, detailRequest = 0;
 let strength = 100, original = false;
 
 function sync() {
   document.documentElement.style.setProperty('--strength', original ? 0 : strength / 100);
-  for (const input of $$('.strength')) input.value = strength;
+  document.documentElement.style.setProperty('--amount', strength + '%');
+  for (const input of $$('.strength')) {
+    input.value = strength;
+    input.setAttribute('aria-valuetext', strength + '%');
+  }
   for (const label of $$('output')) label.textContent = strength + '%';
   for (const button of $$('.compare')) button.setAttribute('aria-pressed', original);
 }
 
+sync();
+for (const input of $$('.strength')) input.ondblclick = () => {
+  strength = 100;
+  original = false;
+  sync();
+};
 for (const input of $$('.strength')) input.oninput = () => {
   strength = Number(input.value);
   original = false;
@@ -51,7 +61,7 @@ async function photo(button, file) {
     await img.decode();
     if (seq !== photoRequest) return;
     source = { small: sample(img, 480), large: sample(img, 1600) };
-    for (const control of $$('#photos button')) control.setAttribute('aria-pressed', control === button);
+    for (const control of $$('[data-photo], #pick')) control.setAttribute('aria-pressed', control === button);
     original = false;
     sync();
     if (all.length) showPage();
@@ -164,15 +174,44 @@ function showPage() {
   }
 }
 
+function showCategories() {
+  const counts = new Map([['', all.length]]);
+  for (const item of all) counts.set(item.category, (counts.get(item.category) || 0) + 1);
+  for (const [key, count] of counts) {
+    const button = document.createElement('button');
+    const label = document.createElement('span');
+    label.textContent = key || 'All profiles';
+    const number = document.createElement('span');
+    number.textContent = count;
+    number.className = 'total';
+    button.dataset.category = key;
+    button.append(label, number);
+    button.onclick = () => {
+      category = key;
+      filter();
+      // Reveal the selected chip on a narrow screen, keeping the rail independent on desktop.
+      if (matchMedia('(max-width: 920px)').matches) {
+        button.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    };
+    $('#categories').append(button);
+  }
+}
+
 function filter() {
-  filtered = select(all, $('#category').value, $('#search').value);
+  for (const button of $$('#categories button')) {
+    button.setAttribute('aria-pressed', button.dataset.category === category);
+  }
+  filtered = select(all, category, $('#search').value);
   page = 0;
   showPage();
 }
 $('#search').oninput = filter;
-$('#category').onchange = filter;
 $('#reset').onclick = () => {
-  $('#category').value = $('#search').value = '';
+  category = $('#search').value = '';
+  $('#categories').scrollLeft = 0;
   filter();
   $('#search').focus();
 };
@@ -238,8 +277,7 @@ async function start() {
     await initial;
     all = result.items;
     if (result.fallback) $('#status').textContent = 'Showing the saved profile list. Refresh later for recent additions.';
-    const categories = [...new Set(all.map(item => item.category))];
-    for (const category of categories) $('#category').add(new Option(category, category));
+    showCategories();
     filter();
   } catch {
     $('#count').textContent = 'Profiles unavailable';
