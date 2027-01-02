@@ -2,6 +2,8 @@
 
 Presets and color profiles for [Lumafell](https://github.com/olkham/lumafell), a raw photo editor for Android, shared by the people who use it.
 
+[**Preview the color profiles**](https://olkham.github.io/lumafell-profiles/) on a sample photo or your own. Your photo stays on your device. Compare with the original, adjust the amount and download the `.cube` file.
+
 **To use them**, open a photo in Lumafell and tap Presets, then Community. Color profiles are under Color > Profile > Community.
 Tap one to try it on your photo, and + to keep it. A change here reaches the app within about 15 minutes.
 
